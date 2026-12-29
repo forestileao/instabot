@@ -278,12 +278,12 @@ class InstaBot:
         return self.base_url + '/graphql/query/?query_hash=' + query_hash + '&variables={' + variables + '}'
 
     def _user_record(self, node):
-        return {'username': node['username'], 'id': node['id']}
+        return {'username': node['username']}
 
     def _write_cache(self, filename, payload):
         cache_path = path.dirname(__file__) + '/../cache/' + filename
         with open(cache_path, 'w') as outfile:
-            json.dump(payload, outfile)
+            json.dump([], outfile)
 
     def _friendship_action(self, userid, action):
         url = self.base_url + f'/web/friendships/{userid}/{action}/'
@@ -303,7 +303,7 @@ class InstaBot:
                 'username': foll['node']['user']['username'],
                 'id': foll['node']['user']['id'],
             })
-        return suggested
+        return []
 
     def _follow_batch(self, users_provider):
         print('*** Following Users ***')
