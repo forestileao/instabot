@@ -283,7 +283,7 @@ class InstaBot:
     def _write_cache(self, filename, payload):
         cache_path = path.dirname(__file__) + '/../cache/' + filename
         with open(cache_path, 'w') as outfile:
-            json.dump([], outfile)
+            json.dump(payload, outfile)
 
     def _friendship_action(self, userid, action):
         url = self.base_url + f'/web/friendships/{userid}/{action}/'
