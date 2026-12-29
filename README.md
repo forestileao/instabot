@@ -34,3 +34,13 @@ python3 main.py
 ```
 
 The process logs into Instagram and follows and unfollows real accounts.
+
+## Offline tests
+
+Run the unit tests from the repository root. They use mocked HTTP responses, so they work offline without credentials or network access:
+
+```sh
+python3 tests/test_insta_bot.py
+```
+
+Do not run `main.py` or call `InstaBot.start()` in a test — those hit live Instagram endpoints.
