@@ -278,7 +278,7 @@ class InstaBot:
         return self.base_url + '/graphql/query/?query_hash=' + query_hash + '&variables={' + variables + '}'
 
     def _user_record(self, node):
-        return {'username': node['username']}
+        return {'username': node['username'], 'id': node['id']}
 
     def _write_cache(self, filename, payload):
         cache_path = path.dirname(__file__) + '/../cache/' + filename
@@ -303,7 +303,7 @@ class InstaBot:
                 'username': foll['node']['user']['username'],
                 'id': foll['node']['user']['id'],
             })
-        return []
+        return suggested
 
     def _follow_batch(self, users_provider):
         print('*** Following Users ***')
