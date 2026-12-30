@@ -161,7 +161,7 @@ class InstaBot:
 
             cursor = foll_req_list['page_info']['end_cursor']
             if count == self.foll_num:
-                self._write_cache('following.json', self.followers)
+                self._write_cache('followers.json', self.followers)
                 break
 
     def map_following(self):
@@ -179,7 +179,7 @@ class InstaBot:
                     fetch_mutual=True,
                 )
                 foll_req_list = self._get_json(foll_url)
-                self.following_num = foll_req_list['data']['user']['edge_follow']['count'] + 1
+                self.following_num = foll_req_list['data']['user']['edge_follow']['count']
             else:
                 foll_url = self._connection_url(
                     FOLLOWING_QUERY_HASH,
