@@ -34,3 +34,7 @@ python3 main.py
 ```
 
 The process logs into Instagram and follows and unfollows real accounts.
+
+## Offline tests
+
+Run `python3 tests/test_insta_bot.py` from the repository root. The tests use mocks and do not contact Instagram.
